@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/server.mjs",
+    "lint": "npm run check",
+    "check": "node --check src/server.mjs && node --check src/digital-twin.mjs && node --check test/server.test.mjs",
     "test": "node --test",
-    "build": "node -e \"import('./src/server.mjs').catch(e=>{throw e})\"",
+    "build": "node --check src/server.mjs && node --check src/digital-twin.mjs",
     "start": "node src/server.mjs"
   },
   "devDependencies": {}
