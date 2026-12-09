@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A repeatable store inventory digital twin for retail replenishment scenarios.">
+  <title>Retail Inventory Twin | ECO-SYS</title>
+  <style>
+    :root { color-scheme: light; --ink: #172b24; --muted: #587067; --green: #16704b; --paper: #f3f7f3; --line: #d6e3da; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(940px, calc(100% - 32px)); margin: 48px auto; }
+    header { padding: 38px; border-radius: 22px; background: #e2f1e7; border: 1px solid var(--line); }
+    .eyebrow { color: var(--green); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    h2 { margin-top: 32px; }
+    p { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0; }
+    article { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    article h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    code, pre { font-family: ui-monospace, Consolas, monospace; }
+    pre { overflow-x: auto; padding: 18px; border-radius: 12px; background: #172b24; color: #effbf2; }
+    a { color: var(--green); font-weight: 650; }
+    .note { border-left: 4px solid #d59a28; padding-left: 14px; }
+    @media (max-width: 600px) { main { margin: 20px auto; } header { padding: 24px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">ECO-SYS · Retail operations</div>
+    <h1>Store inventory, in miniature.</h1>
+    <p>Replay bounded demand and replenishment scenarios with the same seed. See stockouts, delivery timing, and service level without touching a live store system.</p>
+  </header>
+  <section class="grid" aria-label="Simulation capabilities">
+    <article><h2>Repeatable demand</h2><p>A seeded generator creates the same daily demand ledger whenever scenario settings stay the same.</p></article>
+    <article><h2>Replenishment loop</h2><p>Set a reorder point, fixed order quantity, and delivery lead time; inbound units arrive on their scheduled day.</p></article>
+    <article><h2>Bounded by design</h2><p>Scenarios run for 1–90 days with capped units and demand, keeping runs safe and predictable.</p></article>
+  </section>
+  <h2>Try a scenario</h2>
+  <p>Start the Node.js service, then post a small JSON scenario to <code>/simulate</code>.</p>
+  <pre><code>curl -H "Content-Type: application/json" \
+  -d '{"seed":"week-42","days":14,"initialInventory":60,"averageDailyDemand":12,"reorderPoint":20,"orderQuantity":50,"leadTimeDays":2}' \
+  http://127.0.0.1:4173/simulate</code></pre>
+  <p>The response contains each day's received stock, demand, fulfilled units, lost sales, closing inventory, and pending order quantity.</p>
+  <p class="note">This is a synthetic planning demo, not a live operational twin or a demand forecast.</p>
+  <p><a href="architecture.md">Read the architecture and model assumptions</a> · <a href="../README.md">Repository and setup guide</a></p>
+</main>
+</body>
+</html>
